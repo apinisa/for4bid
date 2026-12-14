@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLAYER 017 — Birthday Quest</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800;900&display=swap');
+  :root{--navy:#11152d;--deep:#090d20;--pink:#ff77b7;--cyan:#73e5ff;--yellow:#ffe27a;--white:#f8f4ff;--muted:#b9bad4;--panel:#202747}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--deep);color:var(--white);font-family:Nunito,system-ui,sans-serif;overflow-x:hidden}
+  body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:24px 24px}
+  .stars{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 15% 20%,#6b55ff55,transparent 25%),radial-gradient(circle at 85% 70%,#ff61b355,transparent 25%)}
+  .wrap{position:relative;max-width:820px;margin:auto;padding:28px 18px 60px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:'Press Start 2P',monospace;font-size:9px;color:var(--cyan);margin-bottom:24px}
+  .pill{border:2px solid var(--cyan);padding:9px 10px;box-shadow:3px 3px 0 #315b80}
+  .screen{display:none;animation:pop .35s ease both}.screen.active{display:block}
+  @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+  .hero,.panel{background:linear-gradient(145deg,#252d53,#171d39);border:3px solid #6470a5;box-shadow:7px 7px 0 #080b19;border-radius:8px;padding:clamp(20px,5vw,38px);text-align:center}
+  .eyebrow{font-family:'Press Start 2P',monospace;font-size:10px;line-height:1.8;color:var(--yellow);letter-spacing:.5px}
+  h1{font-family:'Press Start 2P',monospace;font-size:clamp(22px,5vw,38px);line-height:1.6;color:var(--pink);text-shadow:4px 4px 0 #713c86;margin:18px 0}
+  h2{font-family:'Press Start 2P',monospace;font-size:clamp(15px,3vw,21px);line-height:1.7;color:var(--cyan);margin:8px 0 18px}
+  p{font-size:16px;line-height:1.7;color:#e3e4f6}
+  .pixel-art{font-size:clamp(54px,13vw,90px);margin:14px auto;filter:drop-shadow(5px 5px 0 #080b19);animation:bob 2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-8px)}}
+  .bar{height:13px;background:#0d1229;border:2px solid #7782b6;margin:22px 0 8px;padding:2px}
+  .fill{height:100%;width:0;background:repeating-linear-gradient(90deg,var(--pink) 0 12px,#ffacd1 12px 16px);transition:width .4s}
+  .small{font-size:12px;color:var(--muted)}
+  .btn{font-family:'Press Start 2P',monospace;font-size:10px;line-height:1.8;color:#17152a;background:var(--yellow);border:0;border-bottom:5px solid #b88b37;padding:14px 16px;margin:8px 5px;cursor:pointer;box-shadow:3px 3px 0 #080b19;transition:.12s}
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn:active{transform:translateY(3px);border-bottom-width:2px}
+  .btn.alt{background:var(--cyan);border-bottom-color:#388ca5}.btn.pink{background:var(--pink);border-bottom-color:#a33c77}
+  .quest{display:flex;align-items:center;gap:14px;text-align:left;background:#111832;border:2px solid #4b588b;padding:15px;margin:12px 0;border-radius:5px}
+  .quest .emoji{font-size:30px}.quest strong{display:block;color:var(--yellow);font-size:16px}.quest span{font-size:13px;color:var(--muted)}
+  .quest.done{border-color:#77e6b1;background:#122b35}.quest.done strong:after{content:"  ✓";color:#77e6b1}
+  .message{background:#111832;border-left:4px solid var(--pink);padding:16px 18px;text-align:left;margin:18px 0;border-radius:3px}
+  .message p{margin:5px 0}.signature{font-family:'Press Start 2P',monospace;color:var(--yellow);font-size:10px;line-height:2;margin-top:22px}
+  .reveal{background:radial-gradient(circle,#39416f,#171b38 70%);border:3px solid var(--pink);padding:30px 18px;box-shadow:0 0 30px #ff77b744;text-align:center}
+  .confetti{position:fixed;top:-20px;width:8px;height:12px;z-index:5;pointer-events:none;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+  footer{text-align:center;color:#777f9f;font-size:11px;margin-top:30px}
+  @media(max-width:480px){.top{font-size:7px}.btn{font-size:9px;width:calc(100% - 12px);margin:7px 0}.quest{padding:12px}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main class="wrap">
+  <div class="top"><span>★ BIRTHDAY QUEST ★</span><span class="pill">PLAYER 017</span></div>
+
+  <section class="screen active" id="start">
+    <div class="hero">
+      <div class="eyebrow">SYSTEM MESSAGE // PLAYER DETECTED</div>
+      <div class="pixel-art">👾</div>
+      <h1>HEY, ABID!</h1>
+      <p>Selamat datang di sebuah misi rahasia.<br>Hari ini ada player yang resmi naik level.</p>
+      <p class="small">WARNING: isi halaman ini mengandung ledekan kakakmu 😋</p>
+      <button class="btn" onclick="go('mission')">START GAME ▶</button>
+    </div>
+  </section>
+
+  <section class="screen" id="mission">
+    <div class="panel">
+      <div class="eyebrow">QUEST 01 / 03</div>
+      <h2>LEVEL UP: 17</h2>
+      <div class="pixel-art">🎮</div>
+      <p>Untuk membuka birthday message, selesaikan dulu tiga misi receh berikut. Tenang, nggak perlu Robux</p>
+      <div class="bar"><div class="fill" id="progress"></div></div>
+      <div class="small" id="count">0 / 3 QUEST COMPLETE</div>
+      <div class="quest" id="q1"><div class="emoji">🌙</div><div><strong>MISSION 1: JAM TIDUR</strong><span>Berjanji untuk engga begadang terus-terusan. Mata juga butuh cuti, Bid.</span></div><button class="btn alt" onclick="complete(1)">CLAIM</button></div>
+      <div class="quest" id="q2"><div class="emoji">🧠</div><div><strong>MISSION 2: UPDATE OTAK</strong><span>Umur boleh 17, semoga kedewasaan ikut update. Jangan masih beta version terus.</span></div><button class="btn alt" onclick="complete(2)">CLAIM</button></div>
+      <div class="quest" id="q3"><div class="emoji">💘</div><div><strong>MISSION 3: PLAYER 2</strong><span>Kalau sudah couple outfit sama seseorang, bahkan sampe ada status, jangan lupa kakaknya dikabarin. Kami butuh bahan ledekan.</span></div><button class="btn alt" onclick="complete(3)">CLAIM</button></div>
+      <button class="btn pink" id="next" style="display:none" onclick="go('roast')">UNLOCK NEXT LEVEL ▶</button>
+    </div>
+  </section>
+
+  <section class="screen" id="roast">
+    <div class="panel">
+      <div class="eyebrow">QUEST 02 / 03 — FRIENDLY FIRE</div>
+      <div class="pixel-art">🤡</div>
+      <h2>PATCH NOTES: ABID v17.0</h2>
+      <div class="message">
+        <p>✓ Umur bertambah menjadi 17 tahun.</p>
+        <p>✓ Kecepatan fast response masih di luar nalar.</p>
+        <p>✓ Fitur random talk tetap aktif 24/7.</p>
+        <p>✓ Kebiasaan cerita ke kakak-kakak tidak akan dihapus.</p>
+        <p>⚠ Bug: masih suka begadang dan kadang kelakuan bocil kambuh.</p>
+        <p>⚠ Side quest: urusan couple outfit Roblox akan terus dipantau.</p>
+      </div>
+      <p>Selamat ya, Bid. Semoga update kali ini minim bug, walaupun kayaknya mustahil.</p>
+      <button class="btn" onclick="go('final')">OPEN SECRET MESSAGE ✉</button>
+    </div>
+  </section>
+
+  <section class="screen" id="final">
+    <div class="reveal">
+      <div class="eyebrow">ACHIEVEMENT UNLOCKED</div>
+      <div class="pixel-art">🎂🎉</div>
+      <h1>HAPPY<br>17TH!</h1>
+      <h2>HAPPY BIRTHDAY, ABID!</h2>
+      <div class="message">
+        <p>Hai Abiddd!</p>
+        <p>Selamat ulang tahun yang ke-17 yaaa! engga kerasa bocil Roblox yang satu ini sekarang udah makin gede aja. Semoga di umur yang baru ini, hal-hal baik makin sering datang ke hidup kamu.</p>
+        <p>Makasih ya udah jadi Abid yang selalu punya cerita random, selalu fast response, dan engga pernah kehabisan bahan obrolan. Jangan berhenti cerita hal-hal kecil maupun besar ke aku yaaaa. Kadang cerita random kamu itu justru bikin hari jadi lebih rame.</p>
+        <p>Semoga kamu selalu sehat, bahagia, dimudahkan semua urusannya, makin berani mencoba hal baru, dan dikelilingi orang-orang yang tulus sama kamu. Kalau lagi capek, jangan dipendem sendiri. Istirahat juga bukan berarti kalah.</p>
+        <p>Dan satu lagi: boleh makin dewasa, tapi jangan kehilangan sisi lucu dan random kamu. Cuma tolong, jam tidurnya dibenerin sedikit. Si Eve nanti bisa ceramah satu season, dan aku siap jadi komentatornya hahahaha.</p>
+        <p>Pokoknya, enjoy your level 17. Semoga wishlist kamu satu-satu tercapai. Jangan lupa bahagia, jangan lupa jaga diri, dan jangan lupa sama kakak-kakak Roblox kamu ini.</p>
+        <p><strong>Once again, happy birthday, Abid! Proud of you, little bro. 💗</strong></p>
+      </div>
+      <div class="signature">— FROM YOUR CHAOTIC KAK APIWW CANTEK ♡</div>
+      <button class="btn pink" onclick="party()">CELEBRATE AGAIN ✨</button>
+    </div>
+  </section>
+  <footer>by apiww for 4bid</footer>
+</main>
+<script>
+  const done = new Set();
+  function go(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+    if(id==='final') party();
+  }
+  function complete(n){
+    if(done.has(n)) return;
+    done.add(n);
+    document.getElementById('q'+n).classList.add('done');
+    document.querySelector('#q'+n+' button').textContent='DONE ✓';
+    document.querySelector('#q'+n+' button').disabled=true;
+    document.getElementById('count').textContent=done.size+' / 3 QUEST COMPLETE';
+    document.getElementById('progress').style.width=(done.size/3*100)+'%';
+    if(done.size===3) document.getElementById('next').style.display='inline-block';
+  }
+  function party(){
+    const colors=['#ff77b7','#73e5ff','#ffe27a','#a78bfa','#77e6b1'];
+    for(let i=0;i<90;i++){
+      const el=document.createElement('i');el.className='confetti';
+      el.style.left=Math.random()*100+'vw';el.style.background=colors[Math.floor(Math.random()*colors.length)];
+      el.style.animationDuration=(2+Math.random()*3)+'s';el.style.animationDelay=(Math.random()*.8)+'s';
+      document.body.appendChild(el);setTimeout(()=>el.remove(),6000);
+    }
+  }
+</script>
+</body>
+</html>
